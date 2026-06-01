@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academia Bragado | Força e Evolução</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                red: "#dc2626", // Vermelho forte
+                darkRed: "#991b1b",
+                gold: "#fbbf24", // Dourado premium
+                dark: "#0a0a0a",
+                card: "#141414",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Oswald", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Estilos Customizados */
+      body {
+        background-color: #0a0a0a;
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      .text-gradient {
+        background: linear-gradient(45deg, #dc2626, #fbbf24);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Efeitos de Glow */
+      .glow-gold {
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+      }
+      .glow-red {
+        box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+      }
+      .hover-glow-gold:hover {
+        box-shadow: 0 0 25px rgba(251, 191, 36, 0.4);
+        transform: translateY(-5px);
+      }
+
+      /* Fundo da Hero Section */
+      .hero-bg {
+        background:
+          linear-gradient(
+            to right,
+            rgba(10, 10, 10, 0.95) 0%,
+            rgba(10, 10, 10, 0.7) 100%
+          ),
+          url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      /* Animações de Scroll (Reveal) */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Esconder Scrollbar de Carrossel */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Estilo base de botões e cards (shadcn like) */
+      .glass-card {
+        background: rgba(20, 20, 20, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-brand-red selection:text-white">
+    <!-- Header / Nav Premium -->
+    <header
+      class="fixed w-full top-0 z-50 bg-black/40 backdrop-blur-xl border-b border-white/10 transition-all duration-500"
+      id="navbar"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between transition-all duration-500"
+        id="navbar-container"
+      >
+        <!-- Logo Texturizada e Imponente -->
+        <a
+          href="#"
+          class="group font-display text-xl md:text-2xl font-black tracking-[0.2em] uppercase text-white transition-transform duration-300 hover:scale-102"
+        >
+          BRAGADO<span
+            class="text-brand-red group-hover:text-brand-gold transition-colors duration-500"
+            >.</span
+          ><span
+            class="text-xs font-sans font-light tracking-[0.4em] block text-gray-400 group-hover:text-white transition-colors duration-500"
+            >FITNESS ELITE</span
+          >
+        </a>
+
+        <!-- Menu Desktop com Linha Animada (Hover Effect) -->
+        <nav
+          class="hidden md:flex gap-10 text-xs font-semibold uppercase tracking-[0.15em] text-gray-400"
+        >
+          <a
+            href="#sobre"
+            class="relative py-2 text-gray-300 hover:text-white transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-brand-red after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left"
+          >
+            Sobre
+          </a>
+          <a
+            href="#modalidades"
+            class="relative py-2 text-gray-300 hover:text-white transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-brand-red after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left"
+          >
+            Modalidades
+          </a>
+          <a
+            href="#planos"
+            class="relative py-2 text-gray-300 hover:text-white transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-brand-red after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left"
+          >
+            Planos
+          </a>
+        </nav>
+
+        <!-- Botão Call To Action com Brilho e Efeito Magnético -->
+        <div class="hidden md:flex items-center">
+          <button
+            onclick="toggleModal()"
+            class="relative overflow-hidden px-7 py-3 rounded-lg text-xs font-bold tracking-[0.2em] uppercase bg-transparent border border-brand-red text-white transition-all duration-300 hover:bg-brand-red hover:shadow-[0_0_25px_rgba(220,38,38,0.4)] hover:scale-105 active:scale-95 group"
+          >
+            <span class="relative z-10">Agendar Aula</span>
+          </button>
+        </div>
+
+        <!-- Botão Menu Mobile (Hambúrguer Premium) -->
+        <button
+          onclick="toggleMobileMenu()"
+          class="md:hidden text-white focus:outline-none p-2"
+          aria-label="Abrir Menu"
+        >
+          <div
+            class="w-6 h-5 flex flex-col justify-between justify-items-end group"
+          >
+            <span
+              id="line1"
+              class="w-full h-[2px] bg-white rounded transition-all duration-300 origin-left"
+            ></span>
+            <span
+              id="line2"
+              class="w-4/5 h-[2px] bg-white rounded transition-all duration-300 self-end"
+            ></span>
+            <span
+              id="line3"
+              class="w-full h-[2px] bg-white rounded transition-all duration-300 origin-left"
+            ></span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Menu Lateral/Dropdown Mobile -->
+      <div
+        id="mobile-menu"
+        class="hidden fixed inset-x-0 top-24 bg-black/95 backdrop-blur-2xl border-b border-white/10 py-8 px-6 flex flex-col gap-6 text-center transition-all duration-300 opacity-0 transform -translate-y-4"
+      >
+        <a
+          href="#sobre"
+          onclick="toggleMobileMenu()"
+          class="text-sm font-semibold uppercase tracking-widest text-gray-300 hover:text-brand-red transition-colors"
+          >Sobre</a
+        >
+        <a
+          href="#modalidades"
+          onclick="toggleMobileMenu()"
+          class="text-sm font-semibold uppercase tracking-widest text-gray-300 hover:text-brand-red transition-colors"
+          >Modalidades</a
+        >
+        <a
+          href="#planos"
+          onclick="toggleMobileMenu()"
+          class="text-sm font-semibold uppercase tracking-widest text-gray-300 hover:text-brand-red transition-colors"
+          >Planos</a
+        >
+        <button
+          onclick="
+            toggleMobileMenu();
+            toggleModal();
+          "
+          class="w-full mt-4 border border-brand-red text-white py-3 rounded-lg text-xs font-bold uppercase tracking-widest bg-brand-red/10"
+        >
+          Agendar Aula
+        </button>
+      </div>
+    </header>
+
+    <section
+      class="hero-bg min-h-screen flex items-center justify-center pt-20 relative"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 text-center z-10 flex flex-col items-center"
+      >
+        <h1
+          class="font-display text-6xl md:text-8xl font-bold uppercase tracking-tighter mb-4 leading-none reveal"
+        >
+          A Elite Do <br />
+          <span class="text-gradient">Alto Desempenho</span>
+        </h1>
+        <p
+          class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl font-light reveal delay-100"
+        >
+          Força, disciplina e evolução todos os dias. O único limite é o que
+          você aceita.
+        </p>
+        <div
+          class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto reveal delay-200"
+        >
+          <a
+            href="#planos"
+            class="bg-brand-red text-white px-8 py-4 rounded-xl font-display font-bold uppercase tracking-wider glow-gold hover:scale-105 transition-all duration-300"
+          >
+            Comece Agora
+          </a>
+          <a
+            href="#modalidades"
+            class="glass-card text-white px-8 py-4 rounded-xl font-display font-bold uppercase tracking-wider hover:bg-white/5 transition-all duration-300"
+          >
+            Ver Planos
+          </a>
+        </div>
+      </div>
+      <div
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-gray-500"
+      >
+        <i class="fa-solid fa-chevron-down text-2xl"></i>
+      </div>
+    </section>
+
+    <section id="sobre" class="py-24 bg-brand-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold uppercase mb-4"
+          >
+            Transformação <span class="text-brand-red">Real</span>
+          </h2>
+          <p class="text-gray-400 max-w-2xl mx-auto">
+            Não somos apenas uma academia. Somos um centro de excelência focado
+            na sua evolução física e mental.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="bg-brand-card p-8 rounded-xl border border-white/5 hover:border-brand-red/30 transition-colors reveal"
+          >
+            <div
+              class="w-14 h-14 bg-brand-red/10 rounded-xl flex items-center justify-center mb-6 text-brand-red text-2xl"
+            >
+              <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold uppercase mb-3">
+              Força Bruta
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Equipamentos importados e biomecânica perfeita para extrair o seu
+              máximo em cada repetição.
+            </p>
+          </div>
+          <div
+            class="bg-brand-card p-8 rounded-xl border border-white/5 hover:border-brand-gold/30 transition-colors reveal delay-100"
+          >
+            <div
+              class="w-14 h-14 bg-brand-gold/10 rounded-xl flex items-center justify-center mb-6 text-brand-gold text-2xl"
+            >
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold uppercase mb-3">
+              Disciplina Mental
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Ambiente desenhado para manter o seu foco absoluto, eliminando
+              distrações e forjando constância.
+            </p>
+          </div>
+          <div
+            class="bg-brand-card p-8 rounded-xl border border-white/5 hover:border-brand-red/30 transition-colors reveal delay-200"
+          >
+            <div
+              class="w-14 h-14 bg-brand-red/10 rounded-xl flex items-center justify-center mb-6 text-brand-red text-2xl"
+            >
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold uppercase mb-3">
+              Saúde Plena
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Acompanhamento completo para garantir não apenas estética, mas
+              longevidade e vitalidade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modalidades" class="py-24 bg-[#0d0d0d]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div
+          class="flex flex-col md:flex-row justify-between items-end mb-12 reveal"
+        >
+          <div>
+            <h2
+              class="font-display text-4xl md:text-5xl font-bold uppercase mb-4"
+            >
+              Nossas <span class="text-brand-gold">Modalidades</span>
+            </h2>
+            <p class="text-gray-400">
+              Treinos estruturados para todos os objetivos.
+            </p>
+          </div>
+          <button
+            onclick="toggleModal()"
+            class="text-brand-red hover:text-brand-gold font-semibold transition-colors mt-4 md:mt-0 uppercase tracking-wide text-sm flex items-center gap-2"
+          >
+            Agendar Aula Teste <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            class="group relative bg-brand-card h-80 rounded-xl overflow-hidden border border-brand-red/20 hover-glow-gold transition-all duration-300 reveal cursor-pointer"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&auto=format&fit=crop"
+              class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-20 transition-opacity"
+              alt="Musculação"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 p-6">
+              <h3
+                class="font-display text-2xl font-bold uppercase text-white group-hover:text-brand-gold transition-colors"
+              >
+                Musculação
+              </h3>
+              <p
+                class="text-gray-400 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0 duration-300"
+              >
+                Área de peso livre e máquinas de última geração.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="group relative bg-brand-card h-80 rounded-xl overflow-hidden border border-brand-red/20 hover-glow-gold transition-all duration-300 reveal delay-100 cursor-pointer"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=500&auto=format&fit=crop"
+              class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-20 transition-opacity"
+              alt="Funcional"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 p-6">
+              <h3
+                class="font-display text-2xl font-bold uppercase text-white group-hover:text-brand-gold transition-colors"
+              >
+                Funcional
+              </h3>
+              <p
+                class="text-gray-400 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0 duration-300"
+              >
+                Mobilidade, resistência e core fortalecido.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="group relative bg-brand-card h-80 rounded-xl overflow-hidden border border-brand-red/20 hover-glow-gold transition-all duration-300 reveal delay-200 cursor-pointer"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&auto=format&fit=crop"
+              class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-20 transition-opacity"
+              alt="Cross Training"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 p-6">
+              <h3
+                class="font-display text-2xl font-bold uppercase text-white group-hover:text-brand-gold transition-colors"
+              >
+                Cross Training
+              </h3>
+              <p
+                class="text-gray-400 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0 duration-300"
+              >
+                Intensidade extrema e superação em grupo.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="group relative bg-brand-card h-80 rounded-xl overflow-hidden border border-brand-red/20 hover-glow-gold transition-all duration-300 reveal delay-300 cursor-pointer"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&auto=format&fit=crop"
+              class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-20 transition-opacity"
+              alt="Personal Trainer"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 p-6">
+              <h3
+                class="font-display text-2xl font-bold uppercase text-white group-hover:text-brand-gold transition-colors"
+              >
+                Personal Trainer
+              </h3>
+              <p
+                class="text-gray-400 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0 duration-300"
+              >
+                Acompanhamento 1:1 exclusivo para resultados rápidos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos" class="py-24 bg-brand-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <h2
+            class="font-display text-4xl md:text-5xl font-bold uppercase mb-4"
+          >
+            Escolha seu <span class="text-gradient">Plano</span>
+          </h2>
+          <p class="text-gray-400 max-w-xl mx-auto">
+            Sem taxas ocultas, sem fidelidade abusiva. Apenas resultados.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center max-w-5xl mx-auto"
+        >
+          <div
+            class="bg-brand-card p-8 rounded-xl border border-white/5 reveal"
+          >
+            <h3 class="font-display text-2xl font-bold uppercase mb-2">
+              Básico
+            </h3>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="text-4xl font-bold">R$129</span
+              ><span class="text-gray-400 text-sm">/mês</span>
+            </div>
+            <ul class="space-y-4 mb-8 text-sm text-gray-300">
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-check text-brand-red"></i> Acesso à
+                Musculação
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-check text-brand-red"></i> Horário
+                Restrito (09h - 15h)
+              </li>
+              <li class="flex items-center gap-3 opacity-50">
+                <i class="fa-solid fa-xmark"></i> Aulas em Grupo
+              </li>
+            </ul>
+            <button
+              class="w-full py-3 rounded-lg border border-white/10 hover:bg-white/5 transition-colors font-semibold"
+            >
+              Assinar Básico
+            </button>
+          </div>
+
+          <div
+            class="bg-[#1a1a1a] p-10 rounded-2xl border-2 border-brand-gold glow-gold transform lg:scale-105 z-10 relative reveal delay-100"
+          >
+            <div
+              class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-gold text-brand-dark px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
+            >
+              Mais Escolhido
+            </div>
+            <h3
+              class="font-display text-3xl font-bold uppercase mb-2 text-brand-gold"
+            >
+              Premium
+            </h3>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="text-5xl font-bold">R$189</span
+              ><span class="text-gray-400 text-sm">/mês</span>
+            </div>
+            <ul class="space-y-4 mb-8 text-sm text-gray-100">
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-check text-brand-gold"></i> Acesso Livre
+                (24h)
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-check text-brand-gold"></i> Todas as
+                Modalidades
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-check text-brand-gold"></i> Avaliação
+                Física Mensal
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-check text-brand-gold"></i> App Exclusivo
+                de Treino
+              </li>
+            </ul>
+            <button
+              class="w-full py-4 rounded-xl bg-brand-gold text-brand-dark hover:bg-yellow-400 transition-colors font-bold uppercase tracking-wide"
+            >
+              Assinar Premium
+            </button>
+          </div>
+
+          <div
+            class="bg-brand-card p-8 rounded-xl border border-white/5 reveal delay-200"
+          >
+            <h3 class="font-display text-2xl font-bold uppercase mb-2">Pro</h3>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="text-4xl font-bold">R$159</span
+              ><span class="text-gray-400 text-sm">/mês</span>
+            </div>
+            <ul class="space-y-4 mb-8 text-sm text-gray-300">
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-check text-brand-red"></i> Acesso Livre
+                (24h)
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-check text-brand-red"></i> Acesso à
+                Musculação
+              </li>
+              <li class="flex items-center gap-3 opacity-50">
+                <i class="fa-solid fa-xmark"></i> Avaliação Física Mensal
+              </li>
+            </ul>
+            <button
+              class="w-full py-3 rounded-lg border border-brand-red text-brand-red hover:bg-brand-red/10 transition-colors font-semibold"
+            >
+              Assinar Pro
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-[#0d0d0d] overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2
+          class="font-display text-4xl font-bold uppercase mb-12 text-center reveal"
+        >
+          Guerreiros <span class="text-brand-red">Bragado</span>
+        </h2>
+
+        <div
+          class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-8 reveal delay-100"
+        >
+          <div
+            class="min-w-[300px] md:min-w-[400px] bg-brand-card p-8 rounded-xl border border-white/5 snap-center shrink-0"
+          >
+            <div class="flex text-brand-gold mb-4 text-sm">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-300 italic mb-6">
+              "A estrutura é absurda. Desde que mudei para a Bragado, meu
+              desempenho no Cross Training dobrou. Ambiente focado em
+              resultado."
+            </p>
+            <div class="flex items-center gap-4">
+              <img
+                src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&auto=format&fit=crop"
+                class="w-12 h-12 rounded-full border-2 border-brand-red object-cover"
+                alt="Aluno"
+              />
+              <div>
+                <h4 class="font-bold text-sm">Carlos Silva</h4>
+                <span class="text-xs text-brand-red">Plano Premium</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="min-w-[300px] md:min-w-[400px] bg-brand-card p-8 rounded-xl border border-white/5 snap-center shrink-0"
+          >
+            <div class="flex text-brand-gold mb-4 text-sm">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-300 italic mb-6">
+              "Máquinas que nunca vi em academias comuns da região. O
+              atendimento dos personais é nível de luxo. Vale cada centavo."
+            </p>
+            <div class="flex items-center gap-4">
+              <img
+                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop"
+                class="w-12 h-12 rounded-full border-2 border-brand-red object-cover"
+                alt="Aluna"
+              />
+              <div>
+                <h4 class="font-bold text-sm">Mariana Costa</h4>
+                <span class="text-xs text-brand-red">Plano Pro</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="min-w-[300px] md:min-w-[400px] bg-brand-card p-8 rounded-xl border border-white/5 snap-center shrink-0"
+          >
+            <div class="flex text-brand-gold mb-4 text-sm">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-300 italic mb-6">
+              "Lugar de gente que quer treinar de verdade. Não tem enrolação, o
+              clima de disciplina te motiva a não faltar um dia."
+            </p>
+            <div class="flex items-center gap-4">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop"
+                class="w-12 h-12 rounded-full border-2 border-brand-red object-cover"
+                alt="Aluno"
+              />
+              <div>
+                <h4 class="font-bold text-sm">Rafael Mendes</h4>
+                <span class="text-xs text-brand-red">Plano Premium</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 relative bg-brand-red overflow-hidden">
+      <div
+        class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-red to-brand-darkRed opacity-90"
+      ></div>
+      <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+        <h2
+          class="font-display text-5xl md:text-7xl font-bold uppercase mb-6 text-white text-shadow"
+        >
+          Transforme seu corpo hoje
+        </h2>
+        <p class="text-xl text-white/80 mb-10">
+          Pare de adiar a sua melhor versão. A Academia Bragado está pronta para
+          te receber.
+        </p>
+        <button
+          onclick="toggleModal()"
+          class="bg-brand-dark text-brand-gold px-10 py-5 rounded-xl font-display font-bold text-xl uppercase tracking-wider glow-gold hover:scale-105 hover:bg-black transition-all duration-300"
+        >
+          Garantir Minha Vaga
+        </button>
+      </div>
+    </section>
+
+    <footer
+      class="bg-brand-dark border-t border-white/5 py-8 text-center text-gray-500 text-sm"
+    >
+      <p>&copy; 2026 Academia Bragado. Todos os direitos reservados.</p>
+    </footer>
+
+    <a
+      href="#"
+      class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg hover:scale-110 transition-transform z-40 glow-gold"
+      aria-label="WhatsApp"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div
+      id="agendamentoModal"
+      class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] flex items-center justify-center hidden opacity-0 transition-opacity duration-300"
+    >
+      <div
+        class="bg-brand-card border border-white/10 p-8 rounded-2xl w-full max-w-md relative transform scale-95 transition-transform duration-300"
+        id="modalContent"
+      >
+        <button
+          onclick="toggleModal()"
+          class="absolute top-4 right-4 text-gray-400 hover:text-white"
+        >
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <h3 class="font-display text-2xl font-bold uppercase mb-2">
+          Agendar <span class="text-brand-red">Aula Teste</span>
+        </h3>
+        <p class="text-sm text-gray-400 mb-6">
+          Preencha seus dados e nossa equipe entrará em contato.
+        </p>
+
+        <form
+          class="space-y-4"
+          onsubmit="
+            event.preventDefault();
+            toggleModal();
+            alert('Agendamento solicitado com sucesso!');
+          "
+        >
+          <div>
+            <label
+              class="block text-xs text-gray-400 uppercase tracking-wider mb-1"
+              >Nome Completo</label
+            >
+            <input
+              type="text"
+              required
+              class="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-red transition-colors"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-xs text-gray-400 uppercase tracking-wider mb-1"
+              >WhatsApp</label
+            >
+            <input
+              type="tel"
+              required
+              class="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-red transition-colors"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-xs text-gray-400 uppercase tracking-wider mb-1"
+              >Modalidade de Interesse</label
+            >
+            <select
+              class="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-red transition-colors appearance-none"
+            >
+              <option>Musculação</option>
+              <option>Funcional</option>
+              <option>Cross Training</option>
+              <option>Personal Trainer</option>
+            </select>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-brand-red text-white py-4 rounded-lg font-bold uppercase tracking-wide mt-4 hover:bg-brand-darkRed transition-colors glow-red"
+          >
+            Confirmar Agendamento
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // 1. Scroll Reveal Animation
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          var elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+      window.addEventListener("scroll", reveal);
+      reveal(); // Call once on load
+
+      // 2. Nav Background Change on Scroll
+      window.addEventListener("scroll", function () {
+        const nav = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+          nav.classList.add("bg-brand-dark/95", "shadow-lg");
+          nav.classList.remove("glass-card");
+        } else {
+          nav.classList.remove("bg-brand-dark/95", "shadow-lg");
+          nav.classList.add("glass-card");
+        }
+      });
+
+      // 3. Modal Toggle Function
+      const modal = document.getElementById("agendamentoModal");
+      const modalContent = document.getElementById("modalContent");
+
+      function toggleModal() {
+        if (modal.classList.contains("hidden")) {
+          modal.classList.remove("hidden");
+          // Trigger reflow for animation
+          void modal.offsetWidth;
+          modal.classList.remove("opacity-0");
+          modalContent.classList.remove("scale-95");
+        } else {
+          modal.classList.add("opacity-0");
+          modalContent.classList.add("scale-95");
+          setTimeout(() => {
+            modal.classList.add("hidden");
+          }, 300); // Matches duration-300
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { Bebas_Neue, DM_Sans } from "next/font/google";
+import "./globals.css";
+
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-bebas",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Academia Bragado | Força e Evolução",
+  description:
+    "Treino de elite com estrutura premium, coaches certificados e resultados reais. Academia Bragado — força, disciplina e evolução todos os dias.",
+  openGraph: {
+    title: "Academia Bragado | Força e Evolução",
+    description:
+      "Treino de elite com estrutura premium, coaches certificados e resultados reais.",
+    locale: "pt_BR",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="pt-BR"
+      className={`${bebasNeue.variable} ${dmSans.variable} scroll-smooth`}
+    >
+      <body className="min-h-dvh bg-neutral-950 font-sans text-white antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-bebas), sans-serif;
+  --font-sans: var(--font-dm-sans), sans-serif;
+}
+
+@layer base {
+  ::selection {
+    @apply bg-red-600 text-white;
+  }
+}
+
+@layer components {
+  .neon-box {
+    @apply border border-red-500/30 shadow-lg shadow-red-500/20 transition-all duration-300;
+  }
+
+  .neon-box-hover {
+    @apply hover:border-red-500/70 hover:shadow-xl hover:shadow-red-500/40;
+  }
+
+  .neon-box-strong {
+    @apply border border-red-500/55 shadow-xl shadow-red-500/35;
+  }
+
+  .neon-btn {
+    @apply border border-red-500 bg-red-600 text-white shadow-lg shadow-red-500/45 transition-all duration-300 hover:border-red-400 hover:bg-red-500 hover:shadow-xl hover:shadow-red-500/60;
+  }
+
+  .neon-btn-outline {
+    @apply border border-red-500/70 bg-red-600/5 text-white shadow-lg shadow-red-500/25 backdrop-blur-sm transition-all duration-300 hover:border-red-500 hover:bg-red-600/15 hover:shadow-xl hover:shadow-red-500/50;
+  }
+
+  .neon-btn-ghost {
+    @apply border border-red-500/40 shadow-md shadow-red-500/15 transition-all duration-300 hover:border-red-500 hover:shadow-lg hover:shadow-red-500/35;
+  }
+
+  .neon-input {
+    @apply border border-red-500/25 shadow-inner shadow-red-500/5 transition-all duration-300 focus:border-red-500 focus:shadow-red-500/30;
+  }
+
+  .neon-divider {
+    @apply border-red-500/30 shadow-sm shadow-red-500/15;
+  }
+
+  .neon-icon-box {
+    @apply rounded-xl border border-red-500/35 bg-red-600/10 shadow-md shadow-red-500/25;
+  }
+
+  .neon-gold-box {
+    @apply border border-amber-400/35 shadow-lg shadow-amber-400/25 transition-all duration-300;
+  }
+
+  .neon-gold-box-hover {
+    @apply hover:border-amber-400/75 hover:shadow-xl hover:shadow-amber-400/45;
+  }
+
+  .neon-gold-box-strong {
+    @apply border border-amber-400/60 shadow-xl shadow-amber-400/40;
+  }
+
+  .neon-gold-btn {
+    @apply border border-amber-400 bg-amber-400 text-neutral-950 shadow-lg shadow-amber-400/50 transition-all duration-300 hover:border-amber-300 hover:bg-amber-300 hover:shadow-xl hover:shadow-amber-400/65;
+  }
+
+  .neon-gold-btn-outline {
+    @apply border border-amber-400/75 bg-amber-400/5 text-amber-400 shadow-lg shadow-amber-400/30 backdrop-blur-sm transition-all duration-300 hover:border-amber-400 hover:bg-amber-400/15 hover:text-amber-300 hover:shadow-xl hover:shadow-amber-400/55;
+  }
+
+  .neon-gold-icon-box {
+    @apply rounded-xl border border-amber-400/40 bg-amber-400/10 shadow-md shadow-amber-400/30;
+  }
+}
